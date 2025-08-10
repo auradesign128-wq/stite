@@ -1,0 +1,22 @@
+{
+  "name": "trustylads-monorepo",
+  "version": "1.0.0",
+  "description": "TrustyLads E-commerce Platform - Monorepo",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd trustylads/backend && npm run dev",
+    "dev:frontend": "cd trustylads/frontend && npm run dev",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "cd trustylads/backend && npm run build",
+    "build:frontend": "cd trustylads/frontend && npm run build",
+    "install:all": "npm install && cd trustylads/backend && npm install && cd ../frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "trustylads/backend",
+    "trustylads/frontend"
+  ]
+}
